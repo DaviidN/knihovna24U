@@ -17,3 +17,14 @@ function e(mixed $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
+
+function plural(int $count, string $one, string $few, string $many): string
+{
+    $form = match (true) {
+        $count === 1 => $one,
+        $count >= 2 && $count <= 4 => $few,
+        default => $many,
+    };
+
+    return $count . ' ' . $form;
+}
