@@ -1,0 +1,100 @@
+[
+  {
+    "title": "Babička",
+    "author": "Božena Němcová",
+    "year": 1855,
+    "annotation": "Obrazy venkovského života viděné očima dětí, v jejichž středu stojí moudrá a laskavá babička.",
+    "rating": 4
+  },
+  {
+    "title": "Osudy dobrého vojáka Švejka za světové války",
+    "author": "Jaroslav Hašek",
+    "year": 1921,
+    "annotation": "Satirický román o prostoduchém vojákovi, který svou horlivostí odhaluje absurditu válečné mašinerie.",
+    "rating": 5
+  },
+  {
+    "title": "R.U.R.",
+    "author": "Karel Čapek",
+    "year": 1920,
+    "annotation": "Divadelní hra o umělých lidech, která dala světu slovo robot.",
+    "rating": 4
+  },
+  {
+    "title": "Nesnesitelná lehkost bytí",
+    "author": "Milan Kundera",
+    "year": 1984,
+    "annotation": "Příběh lásky a svobody na pozadí událostí roku 1968 a následné normalizace.",
+    "rating": 4
+  },
+  {
+    "title": "Malý princ",
+    "author": "Antoine de Saint-Exupéry",
+    "year": 1943,
+    "annotation": "Poetický příběh o chlapci z malé planety, který na cestě vesmírem poznává svět dospělých.",
+    "rating": 5
+  },
+  {
+    "title": "Pán much",
+    "author": "William Golding",
+    "year": 1954,
+    "annotation": "Skupina chlapců ztroskotá na pustém ostrově a jejich snaha o pořádek se postupně rozpadá.",
+    "rating": 4
+  },
+  {
+    "title": "Mistr a Markétka",
+    "author": "Michail Bulgakov",
+    "year": 1967,
+    "annotation": "Ďábel navštíví Moskvu a jeho příběh se proplétá s osudem spisovatele a jeho milé.",
+    "rating": 5
+  },
+  {
+    "title": "Duna",
+    "author": "Frank Herbert",
+    "year": 1965,
+    "annotation": "Na pouštní planetě Arrakis se mladý Paul Atreides stává středem boje o nejcennější surovinu vesmíru.",
+    "rating": null
+  },
+  {
+    "title": "Proměna",
+    "author": "Franz Kafka",
+    "year": 1915,
+    "annotation": null,
+    "rating": 4
+  },
+  {
+    "title": "Saturnin",
+    "author": "Zdeněk Jirotka",
+    "year": 1942,
+    "annotation": "Humoristický román o svérázném sluhovi, který vnáší do poklidného života svého pána nečekaná dobrodružství.",
+    "rating": 5
+  },
+    {
+    "title": "Krakatit",
+    "author": "Karel Čapek",
+    "year": 1924,
+    "annotation": "Román o inženýru Prokopovi, který vynalezne mimořádně silnou výbušninu, a o odpovědnosti vědce za jeho objev.",
+    "rating": 4
+  },
+  {
+    "title": "Spalovač mrtvol",
+    "author": "Ladislav Fuks",
+    "year": 1967,
+    "annotation": "Psychologický román o zaměstnanci krematoria, jehož osobnost se v době nacistické okupace postupně rozkládá.",
+    "rating": 5
+  },
+  {
+    "title": "Hobit",
+    "author": "J. R. R. Tolkien",
+    "year": 1937,
+    "annotation": "Bilbo Pytlík se nečekaně vydává s trpaslíky a čarodějem Gandalfem na výpravu za pokladem draka Šmaka.",
+    "rating": 4
+  },
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "year": 1949,
+    "annotation": "Antiutopie o totalitním státě, který sleduje každý krok svých občanů a přepisuje dějiny.",
+    "rating": 5
+  }
+]
