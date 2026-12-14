@@ -32,6 +32,8 @@ $router->get('/admin/login', [$authController, 'showLogin']);
 $router->post('/admin/login', [$authController, 'login']);
 $router->post('/admin/logout', [$authController, 'logout']);
 $router->get('/admin', [$admin, 'index']);
+$router->get('/admin/books/new', [$admin, 'createBook']);
+$router->post('/admin/books', [$admin, 'storeBook']);
 
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'],

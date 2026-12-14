@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initClickableRows();
     initSearch();
     initSort();
+    initFormValidation();
+    initCharCounters();
 });
 
 function initPrint() {
@@ -54,4 +56,72 @@ function pluralBooks(count) {
     if (count === 1) return '1 kniha';
     if (count >= 2 && count <= 4) return `${count} knihy`;
     return `${count} knih`;
+}
+
+function initFormValidation() {
+    document.querySelectorAll('form[data-validate]').forEach((form) => {
+        const fields = [...form.querySelectorAll('input[name], select[name], textarea[name]')]
+            .filter((field) => field.type !== 'hidden');
+
+        form.addEventListener('submit', (event) => {
+            const invalid = fields.filter((field) => !validateField(field));
+
+            if (invalid.length > 0) {
+                event.preventDefault();
+                invalid[0].focus();
+            }
+        });
+
+        fields.forEach((field) => {
+            field.addEventListener('input', () => {
+                if (field.getAttribute('aria-invalid') === 'true') {
+                    validateField(field);
+                }
+            });
+        });
+    });
+}
+
+function validateField(field) {
+    const message = errorMessage(field);
+    const output = field.form.querySelector(`[data-error-for="${field.name}"]`);
+
+    if (output) output.textContent = message;
+
+    if (message) {
+        field.setAttribute('aria-invalid', 'true');
+    } else {
+        field.removeAttribute('aria-invalid');
+    }
+
+    return message === '';
+}
+
+function errorMessage(field) {
+    const label = field.dataset.label || 'Pole';
+    const { validity } = field;
+
+    if (field.required && field.value.trim() === '') return `${label} je povinný údaj.`;
+    if (validity.valid) return '';
+    if (validity.valueMissing) return `${label} je povinný údaj.`;
+    if (validity.tooLong) return `${label} může mít nejvýše ${field.maxLength} znaků.`;
+    if (validity.badInput || validity.stepMismatch || validity.rangeUnderflow || validity.rangeOverflow) {
+        return `${label} musí být celé číslo od ${field.min} do ${field.max}.`;
+    }
+
+    return `${label} má neplatnou hodnotu.`;
+}
+
+function initCharCounters() {
+    document.querySelectorAll('[data-char-counter]').forEach((field) => {
+        const output = field.closest('.form__field')?.querySelector('[data-char-count]');
+        if (!output) return;
+
+        const update = () => {
+            output.textContent = field.value.length;
+        };
+
+        field.addEventListener('input', update);
+        update();
+    });
 }

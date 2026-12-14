@@ -113,3 +113,74 @@
         color: $color-muted;
     }
 }
+
+.form {
+    &__row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $space * 1.25;
+
+        @media (max-width: $bp-mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__textarea {
+        resize: vertical;
+        min-height: 8rem;
+    }
+
+    &__input[aria-invalid="true"] {
+        border-color: $color-error;
+        background: $color-error-bg;
+    }
+
+    &__error {
+        margin: 0;
+        color: $color-error;
+        font-size: .9rem;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    &__hint {
+        margin: 0;
+        color: $color-muted;
+        font-size: .85rem;
+        text-align: right;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        padding-top: $space * .5;
+    }
+}
+
+.form-card {
+    max-width: 680px;
+    padding: $space * 2;
+    background: $color-surface;
+    border-radius: $radius;
+    box-shadow: $shadow;
+
+    @media (max-width: $bp-mobile) {
+        padding: $space * 1.25;
+    }
+
+    &__title {
+        font-size: 1.75rem;
+    }
+
+    &__intro {
+        margin: .35rem 0 $space * 1.5;
+        color: $color-muted;
+    }
+}
+
+.required {
+    color: $color-error;
+}
