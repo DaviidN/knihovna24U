@@ -1,3 +1,6 @@
+<?php
+$flash = pull_flash();
+?>
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -17,11 +20,23 @@
             <nav class="site-nav" aria-label="Hlavní navigace">
                 <a href="/" class="site-nav__link">Knihy</a>
                 <a href="/admin" class="site-nav__link">Administrace</a>
+                <?php if ($currentUser !== null): ?>
+                    <form method="post" action="/admin/logout" class="site-nav__logout">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="site-nav__link site-nav__button">
+                            Odhlásit (<?= e($currentUser['username']) ?>)
+                        </button>
+                    </form>
+                <?php endif; ?>
             </nav>
         </div>
     </header>
 
     <main class="container main">
+        <?php if ($flash !== null): ?>
+            <div class="alert alert--<?= e($flash['type']) ?>" role="status"><?= e($flash['message']) ?></div>
+        <?php endif; ?>
+
         <?= $content ?>
     </main>
 

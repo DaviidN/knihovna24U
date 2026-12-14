@@ -38,6 +38,7 @@
 
 .site-nav {
     display: flex;
+    align-items: center;
     gap: $space * 1.5;
 
     &__link {
@@ -48,6 +49,18 @@
         &:hover {
             color: $color-primary;
         }
+    }
+
+    &__logout {
+        margin: 0;
+    }
+
+    &__button {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        cursor: pointer;
     }
 }
 

@@ -1,0 +1,115 @@
+@use "variables" as *;
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: $space * 1.25;
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: .35rem;
+    }
+
+    &__label {
+        font-weight: 600;
+        font-size: .95rem;
+    }
+
+    &__input {
+        width: 100%;
+        padding: .65rem .9rem;
+        border: 1px solid $color-border;
+        border-radius: $radius;
+        font: inherit;
+        background: $color-surface;
+
+        &:focus {
+            border-color: $color-primary;
+        }
+    }
+}
+
+.btn--block {
+    width: 100%;
+    justify-content: center;
+}
+
+.alert {
+    padding: .85rem 1.1rem;
+    margin-bottom: $space * 1.5;
+    border-radius: $radius;
+    border: 1px solid transparent;
+    font-weight: 500;
+
+    &--success {
+        background: $color-success-bg;
+        border-color: $color-success-border;
+        color: $color-success;
+    }
+
+    &--error {
+        background: $color-error-bg;
+        border-color: $color-error-border;
+        color: $color-error;
+    }
+
+    &--info {
+        background: $color-info-bg;
+        border-color: $color-info-border;
+        color: $color-info;
+    }
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: $space * 2 auto;
+    padding: $space * 2;
+    background: $color-surface;
+    border-radius: $radius;
+    box-shadow: $shadow;
+
+    &__title {
+        font-size: 1.6rem;
+        margin-bottom: $space * 1.5;
+    }
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: $space * 1.25;
+}
+
+.admin-card {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: $space * 1.5;
+    background: $color-surface;
+    border: 1px solid transparent;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    color: $color-text;
+    text-decoration: none;
+    transition: border-color .15s;
+
+    &:hover {
+        border-color: $color-primary;
+        color: $color-text;
+    }
+
+    &__icon {
+        font-size: 1.75rem;
+    }
+
+    &__title {
+        font-family: $font-heading;
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    &__text {
+        color: $color-muted;
+    }
+}
