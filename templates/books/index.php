@@ -20,8 +20,13 @@
 <p class="print-only print-meta">Vytištěno <?= date('j. n. Y') ?></p>
 
 <?php if ($books === []): ?>
-    <div class="empty-state">
+     <div class="empty-state">
         <p>Katalog je zatím prázdný.</p>
+        <?php if ($currentUser !== null): ?>
+            <a href="/admin/import" class="btn btn--primary">Importovat knihy</a>
+        <?php else: ?>
+            <p>Přihlaste se do <a href="/admin">administrace</a> a naimportujte knihy ze souboru <code>books.json</code>.</p>
+        <?php endif; ?>
     </div>
 <?php else: ?>
     <div class="table-wrap">

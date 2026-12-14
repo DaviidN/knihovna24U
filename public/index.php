@@ -11,6 +11,7 @@ use App\Repository\BookRepository;
 use App\Repository\UserRepository;
 use App\Router;
 use App\View;
+use App\Import\BookImporter;
 
 require_once __DIR__ . '/../src/bootstrap.php';
 
@@ -23,7 +24,13 @@ $view->share('currentUser', $auth->user());
 
 $books = new BookController($bookRepository, $view);
 $authController = new AuthController($auth, $view);
-$admin = new AdminController($auth, $bookRepository, $view);
+$admin = new AdminController(
+    $auth,
+    $bookRepository,
+    new BookImporter($bookRepository),
+    $view,
+    __DIR__ . '/../data/books.json',
+);
 
 $router = new Router();
 $router->get('/', [$books, 'index']);
@@ -34,6 +41,8 @@ $router->post('/admin/logout', [$authController, 'logout']);
 $router->get('/admin', [$admin, 'index']);
 $router->get('/admin/books/new', [$admin, 'createBook']);
 $router->post('/admin/books', [$admin, 'storeBook']);
+$router->get('/admin/import', [$admin, 'showImport']);
+$router->post('/admin/import', [$admin, 'import']);
 
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'],

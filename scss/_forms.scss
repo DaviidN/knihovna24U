@@ -184,3 +184,81 @@
 .required {
     color: $color-error;
 }
+
+.import-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space;
+    max-width: none;
+
+    .form__field {
+        width: 100%;
+    }
+}
+
+.import-report {
+    display: flex;
+    flex-direction: column;
+    gap: $space * 1.25;
+    margin-bottom: $space * 2;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: $space;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    padding: $space * 1.25;
+    background: $color-surface;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    border-top: 4px solid $color-border;
+
+    &--success {
+        border-top-color: $color-success;
+    }
+
+    &--error {
+        border-top-color: $color-error;
+    }
+
+    &__value {
+        font-family: $font-heading;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    &__label {
+        color: $color-muted;
+    }
+}
+
+.format-help {
+    margin-top: $space * 2;
+    color: $color-muted;
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: $color-text;
+    }
+
+    pre {
+        padding: $space;
+        background: $color-surface;
+        border: 1px solid $color-border;
+        border-radius: $radius;
+        overflow-x: auto;
+    }
+}
+
+code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .9em;
+}
