@@ -1,0 +1,255 @@
+@use "variables" as *;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .6rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: $radius;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+
+    &--primary {
+        background: $color-primary;
+        color: #fff;
+
+        &:hover {
+            background: $color-primary-hover;
+            color: #fff;
+        }
+    }
+
+    &--secondary {
+        background: $color-surface;
+        border-color: $color-border;
+        color: $color-text;
+
+        &:hover {
+            border-color: $color-primary;
+        }
+    }
+}
+
+.search {
+    flex: 1 1 320px;
+
+    &__input {
+        width: 100%;
+        padding: .6rem .9rem;
+        border: 1px solid $color-border;
+        border-radius: $radius;
+        font: inherit;
+        background: $color-surface;
+
+        &:focus {
+            border-color: $color-primary;
+        }
+    }
+}
+
+.table-wrap {
+    background: $color-surface;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    overflow: hidden;
+}
+
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: .85rem 1.1rem;
+        text-align: left;
+        border-bottom: 1px solid $color-border;
+    }
+
+    th {
+        background: $color-bg;
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: $color-muted;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    &__row {
+        cursor: pointer;
+        transition: background-color .1s;
+
+        &:hover {
+            background: $color-row-hover;
+        }
+    }
+
+    &__link {
+        font-weight: 600;
+        text-decoration: none;
+        color: $color-text;
+
+        &:hover {
+            color: $color-primary;
+        }
+    }
+
+    &__year {
+        width: 9rem;
+        text-align: right !important;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: $bp-mobile) {
+        thead {
+            display: none;
+        }
+
+        tr {
+            display: block;
+            padding: .75rem 1rem;
+            border-bottom: 1px solid $color-border;
+        }
+
+        td {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: .2rem 0;
+            border: 0;
+
+            &::before {
+                content: attr(data-label);
+                color: $color-muted;
+                font-size: .85rem;
+            }
+        }
+
+        &__year {
+            width: auto;
+        }
+    }
+}
+
+.sort-btn {
+    all: unset;
+    cursor: pointer;
+
+    &::after {
+        content: " ↕";
+        opacity: .35;
+    }
+
+    &[aria-sort="ascending"]::after {
+        content: " ↑";
+        opacity: 1;
+    }
+
+    &[aria-sort="descending"]::after {
+        content: " ↓";
+        opacity: 1;
+    }
+
+    &:focus-visible {
+        outline: 3px solid $color-accent;
+    }
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: $space * 1.5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.book-detail {
+    background: $color-surface;
+    border-radius: $radius;
+    box-shadow: $shadow;
+    padding: $space * 2;
+
+    @media (max-width: $bp-mobile) {
+        padding: $space * 1.25;
+    }
+
+    &__header {
+        padding-bottom: $space * 1.25;
+        border-bottom: 1px solid $color-border;
+    }
+
+    &__title {
+        font-size: 2.25rem;
+    }
+
+    &__author {
+        margin: .35rem 0 0;
+        font-size: 1.15rem;
+        color: $color-muted;
+    }
+
+    &__facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space * 2.5;
+        margin: $space * 1.5 0;
+    }
+
+    &__annotation p {
+        margin: .5rem 0 0;
+        max-width: 65ch;
+    }
+}
+
+.fact {
+    &__label {
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: $color-muted;
+    }
+
+    &__value {
+        margin: .2rem 0 0;
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+}
+
+.section-title {
+    font-size: 1.25rem;
+}
+
+.rating {
+    font-size: 1.3rem;
+    letter-spacing: .1em;
+
+    &__star {
+        color: $color-border;
+
+        &--filled {
+            color: $color-accent;
+        }
+    }
+
+    &__text {
+        margin-left: .4rem;
+        font-size: .95rem;
+        color: $color-muted;
+    }
+}
+
+.empty-state {
+    padding: $space * 3 $space;
+    text-align: center;
+    color: $color-muted;
+
+    &--error .btn {
+        margin-top: $space;
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "knihovna",
+  "private": true,
+  "scripts": {
+    "build": "sass scss/main.scss public/assets/css/main.css --style=compressed --no-source-map",
+    "watch": "sass scss/main.scss public/assets/css/main.css --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

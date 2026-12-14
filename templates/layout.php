@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'Knihovna') ?> | Knihovna</title>
+    <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
     <header class="site-header">

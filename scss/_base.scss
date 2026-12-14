@@ -1,0 +1,57 @@
+@use "variables" as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $font-body;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $color-text;
+    background: $color-bg;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+    font-family: $font-heading;
+    line-height: 1.2;
+    margin: 0;
+}
+
+a {
+    color: $color-primary;
+
+    &:hover {
+        color: $color-primary-hover;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid $color-accent;
+    outline-offset: 2px;
+}
+
+.muted {
+    color: $color-muted;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.print-only {
+    display: none;
+}
